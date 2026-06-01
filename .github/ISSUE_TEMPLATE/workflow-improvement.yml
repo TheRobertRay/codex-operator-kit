@@ -1,0 +1,33 @@
+name: Workflow improvement
+description: Suggest a maintainer workflow, skill, example, or validation improvement.
+title: "[workflow] "
+labels: ["workflow"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Maintainer problem
+      description: What repeated maintenance task or false-pass path should this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed reusable pattern
+      description: Describe the smallest reusable workflow, skill, example, or script that would help.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and validation
+      description: What would prove the improvement works?
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Publication safety
+      options:
+        - label: This can be described without private project names, secrets, local paths, or account-specific context.
+          required: true

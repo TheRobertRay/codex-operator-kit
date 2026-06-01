@@ -37,8 +37,8 @@ cp templates/AGENTS.md AGENTS.md
 Copy one or more skills into your local Codex skills directory:
 
 ```bash
-mkdir -p ~/.codex/skills
-cp -R skills/* ~/.codex/skills/
+bash scripts/install-skills.sh --dry-run
+bash scripts/install-skills.sh
 ```
 
 Validate this repository:
@@ -60,11 +60,13 @@ bash scripts/check-publication-risk.sh
 - `skills/oss-maintainer-triage/SKILL.md` - issue, PR, and bounty-style evidence triage
 - `skills/milestone-review/SKILL.md` - milestone and adversarial completion review workflow
 - `docs/maintenance-model.md` - the operating model behind the kit
+- `docs/install-and-use.md` - installer and adoption guide
 - `docs/workflows.md` - copyable maintainer workflows
 - `docs/publication-risk.md` - how to screen workflow packs before publishing
 - `examples/` - sanitized example packets and receipts
 - `docs/codex-for-oss-application.md` - application packet and field-ready answers
 - `scripts/validate.sh` - local validation checks
+- `scripts/install-skills.sh` - install all or selected skills into a Codex skills directory
 - `scripts/check-publication-risk.sh` - conservative private-context leak scanner
 
 ## Maintenance Posture
