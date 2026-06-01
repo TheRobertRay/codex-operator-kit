@@ -11,6 +11,7 @@ required=(
   "CHANGELOG.md"
   "LICENSE"
   "docs/maintenance-model.md"
+  "docs/publication-risk.md"
   "docs/workflows.md"
   "docs/codex-for-oss-application.md"
   "examples/issue-triage.md"
@@ -19,6 +20,7 @@ required=(
   "skills/oss-maintainer-triage/SKILL.md"
   "skills/milestone-review/SKILL.md"
   "templates/AGENTS.md"
+  "scripts/check-publication-risk.sh"
 )
 
 for path in "${required[@]}"; do
@@ -40,6 +42,8 @@ for skill in "$root"/skills/*/SKILL.md; do
   grep -q '^description:' "$skill" || { echo "missing description: $skill" >&2; exit 1; }
   grep -q '^##' "$skill" || { echo "missing sections: $skill" >&2; exit 1; }
 done
+
+"$root/scripts/check-publication-risk.sh"
 
 python3 - "$root/docs/codex-for-oss-application.md" <<'PY'
 import re

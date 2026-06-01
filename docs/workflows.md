@@ -32,6 +32,16 @@ Use before tagging a release or publishing a package.
 4. Confirm no private paths, credentials, or internal hostnames were introduced.
 5. Record known residual risks in the release notes.
 
+## Publication Risk Gate
+
+Use before moving a workflow, skill, prompt, or example from private work into a public repo.
+
+1. Identify the source context and name the public audience for the extracted workflow.
+2. Remove private project names, account details, local paths, hostnames, tokens, and customer or collaborator context.
+3. Replace private specifics with generic examples that still preserve the maintainer decision.
+4. Run `bash scripts/check-publication-risk.sh` and inspect every finding before release.
+5. Record what was intentionally generalized so future maintainers know what changed.
+
 ## Completion Critic
 
 Use before declaring a long-running agent task complete.

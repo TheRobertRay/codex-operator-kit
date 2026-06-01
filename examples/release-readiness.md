@@ -2,19 +2,22 @@
 
 ## Release
 
-`v0.2.0` adds a maintainer triage workflow and a validation script.
+`v0.1.1` adds a publication-risk scanner and expands the release-readiness workflow.
 
 ## Checks
 
-- `bash scripts/validate.sh`
-- README quick start still matches the file layout
-- changelog includes the user-facing changes
-- no private paths, tokens, or hostnames appear in docs or examples
+- [ ] `bash scripts/validate.sh`
+- [ ] `bash scripts/check-publication-risk.sh`
+- [ ] README quick start still matches the file layout
+- [ ] changelog includes the user-facing changes
+- [ ] release notes describe user-facing changes, not internal work logs
+- [ ] examples and skills avoid private paths, tokens, hostnames, project names, and account identifiers
+- [ ] known residual risks are explicit
 
 ## Release Note
 
 ```text
-Adds a copyable maintainer triage workflow, milestone review skill, and validation script for checking required files and application answer lengths.
+Adds copyable maintainer workflow checks, including release-readiness and publication-risk gates for validating reusable operator material before public release.
 ```
 
 ## Residual Risk
