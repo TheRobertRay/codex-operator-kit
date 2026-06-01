@@ -5,6 +5,7 @@ Reusable prompt contracts, review gates, and maintenance workflows for running c
 This repository is intentionally small. It packages field-tested operator patterns into files that other maintainers can copy into their own repos:
 
 - `AGENTS.md` prompt intake contract for ambiguous or dictated tasks
+- conversation capture receipts for rough chat, voice notes, and inbox dumps
 - maintainer triage skill for evidence-first issue and PR review
 - milestone review skill for substantial implementation work
 - application packet template for programs that evaluate OSS maintainer signal
@@ -55,12 +56,13 @@ bash scripts/check-publication-risk.sh
 ## Repository Map
 
 - `templates/AGENTS.md` - compact global intake and completion-review contract
+- `skills/conversation-capture-receipts/SKILL.md` - no-write receipt workflow for messy human input
 - `skills/oss-maintainer-triage/SKILL.md` - issue, PR, and bounty-style evidence triage
 - `skills/milestone-review/SKILL.md` - milestone and adversarial completion review workflow
 - `docs/maintenance-model.md` - the operating model behind the kit
 - `docs/workflows.md` - copyable maintainer workflows
 - `docs/publication-risk.md` - how to screen workflow packs before publishing
-- `examples/` - sanitized example packets
+- `examples/` - sanitized example packets and receipts
 - `docs/codex-for-oss-application.md` - application packet and field-ready answers
 - `scripts/validate.sh` - local validation checks
 - `scripts/check-publication-risk.sh` - conservative private-context leak scanner

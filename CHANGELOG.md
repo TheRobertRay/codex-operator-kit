@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 - 2026-06-01
+
+- Added a conversation capture receipts skill for turning rough chat, voice-note, or inbox-dump input into human-useful no-write receipts.
+- Added a sanitized conversation capture example and workflow gate.
+
 ## 0.1.1 - 2026-06-01
 
 - Added a publication-risk scanner for catching private paths, credential-like tokens, and internal hostnames before release.
