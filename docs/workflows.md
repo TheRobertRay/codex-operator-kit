@@ -12,6 +12,16 @@ Use when a maintainer needs to decide whether an issue is actionable.
 4. State the smallest next action: reproduce, ask for missing evidence, link duplicate, accept, or close.
 5. Do not assign implementation work until the failure mode is concrete.
 
+## Conversation Capture Receipt
+
+Use when a chat agent receives rough dictated input, a messy inbox dump, or a long context note.
+
+1. Start in no-write mode unless the user already approved a write path.
+2. Produce `What I caught` before routing details so the user can tell whether the agent understood the point.
+3. Add one to three `Meaning cards` that preserve emotional weight, decisions, open loops, or context value.
+4. Separate safe next actions from write-requiring actions such as memory, task, calendar, issue, or outbound-message changes.
+5. Ask one narrow clarification only when the next action changes risk, destination, credentials, cost, or user-facing consequences.
+
 ## Pull Request Review Gate
 
 Use before approving or merging a PR.
