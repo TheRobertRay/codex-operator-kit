@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-06-01
+
+- Added a skill installer script and install/use guide so maintainers can adopt the kit more directly.
+- Added GitHub issue and pull request templates to support public triage, review, validation, and release habits.
+
 ## 0.2.0 - 2026-06-01
 
 - Added a conversation capture receipts skill for turning rough chat, voice-note, or inbox-dump input into human-useful no-write receipts.
