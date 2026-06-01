@@ -8,7 +8,7 @@ This repository is intentionally small. It packages field-tested operator patter
 - maintainer triage skill for evidence-first issue and PR review
 - milestone review skill for substantial implementation work
 - application packet template for programs that evaluate OSS maintainer signal
-- validation script that checks the pack for broken placeholders and missing sections
+- validation and publication-risk scripts that check for broken placeholders, missing sections, and private-context leaks
 - public examples for issue triage, PR review, and release-readiness gates
 
 ## Current Status
@@ -46,6 +46,12 @@ Validate this repository:
 bash scripts/validate.sh
 ```
 
+Run the publication-risk scanner directly:
+
+```bash
+bash scripts/check-publication-risk.sh
+```
+
 ## Repository Map
 
 - `templates/AGENTS.md` - compact global intake and completion-review contract
@@ -53,9 +59,11 @@ bash scripts/validate.sh
 - `skills/milestone-review/SKILL.md` - milestone and adversarial completion review workflow
 - `docs/maintenance-model.md` - the operating model behind the kit
 - `docs/workflows.md` - copyable maintainer workflows
+- `docs/publication-risk.md` - how to screen workflow packs before publishing
 - `examples/` - sanitized example packets
 - `docs/codex-for-oss-application.md` - application packet and field-ready answers
 - `scripts/validate.sh` - local validation checks
+- `scripts/check-publication-risk.sh` - conservative private-context leak scanner
 
 ## Maintenance Posture
 
