@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 - 2026-06-02
+
+- Added a first-impression README pass with clearer maintainer use cases and public validation/release badges.
+- Added a quick demo path so maintainers can validate the kit, install one skill into a temporary target, and try a reusable workflow prompt.
+
 ## 0.3.0 - 2026-06-01
 
 - Added a skill installer script and install/use guide so maintainers can adopt the kit more directly.
