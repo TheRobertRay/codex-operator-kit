@@ -1,8 +1,13 @@
 # Codex Operator Kit
 
+[![validate](https://github.com/TheRobertRay/codex-operator-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/TheRobertRay/codex-operator-kit/actions/workflows/validate.yml)
+[![release](https://img.shields.io/github/v/release/TheRobertRay/codex-operator-kit?label=release)](https://github.com/TheRobertRay/codex-operator-kit/releases/latest)
+
 Reusable prompt contracts, review gates, and maintenance workflows for running coding agents on real repositories without losing source-of-truth discipline.
 
-This repository is intentionally small. It packages field-tested operator patterns into files that other maintainers can copy into their own repos:
+If you maintain software with coding agents in the loop, this kit gives you copyable operating patterns for the work that usually breaks trust: ambiguous task intake, issue and PR triage, delegated implementation, release readiness, and public/private context screening.
+
+This repository is intentionally small. It packages worked-through operator patterns into files that other maintainers can copy into their own repos:
 
 - `AGENTS.md` prompt intake contract for ambiguous or dictated tasks
 - conversation capture receipts for rough chat, voice notes, and inbox dumps
@@ -12,9 +17,18 @@ This repository is intentionally small. It packages field-tested operator patter
 - validation and publication-risk scripts that check for broken placeholders, missing sections, and private-context leaks
 - public examples for issue triage, PR review, and release-readiness gates
 
+## What You Can Use Today
+
+| Maintainer problem | Use this | Outcome |
+| --- | --- | --- |
+| Rough user input turns into the wrong task | `templates/AGENTS.md` and `conversation-capture-receipts` | A clear receipt before writes happen |
+| Agent work passes local checks but misses the real risk | `milestone-review` and completion critic gates | A second pass against false-positive completion |
+| Private workflow knowledge needs to become public OSS material | `docs/publication-risk.md` and `scripts/check-publication-risk.sh` | Sanitized examples without private paths, hostnames, or secrets |
+| A maintainer wants to try the kit quickly | `scripts/install-skills.sh` and `docs/quick-demo.md` | A dry-run and temp install path before touching an existing setup |
+
 ## Current Status
 
-Codex Operator Kit was published on 2026-06-01 as a public OSS workspace for Codex operator workflows. The first release is intentionally compact: copyable contracts, skills, examples, and validation checks that can be reused by maintainers.
+Codex Operator Kit was published on 2026-06-01 as a public OSS workspace for Codex operator workflows. It is intentionally compact: copyable contracts, skills, examples, and validation checks that can be reused by maintainers.
 
 ## Who This Is For
 
@@ -34,7 +48,9 @@ Copy the contract into a repository:
 cp templates/AGENTS.md AGENTS.md
 ```
 
-Copy one or more skills into your local Codex skills directory:
+Try the maintainer demo in `docs/quick-demo.md` first if you want a temporary install path.
+
+Copy one or more skills into your local Codex skills directory when you are ready to use them in your setup:
 
 ```bash
 bash scripts/install-skills.sh --dry-run
@@ -61,6 +77,7 @@ bash scripts/check-publication-risk.sh
 - `skills/milestone-review/SKILL.md` - milestone and adversarial completion review workflow
 - `docs/maintenance-model.md` - the operating model behind the kit
 - `docs/install-and-use.md` - installer and adoption guide
+- `docs/quick-demo.md` - short maintainer demo path
 - `docs/workflows.md` - copyable maintainer workflows
 - `docs/publication-risk.md` - how to screen workflow packs before publishing
 - `examples/` - sanitized example packets and receipts

@@ -15,6 +15,7 @@ required=(
   ".github/ISSUE_TEMPLATE/workflow-improvement.yml"
   "docs/install-and-use.md"
   "docs/maintenance-model.md"
+  "docs/quick-demo.md"
   "docs/publication-risk.md"
   "docs/workflows.md"
   "docs/codex-for-oss-application.md"
