@@ -1,8 +1,54 @@
 # Install And Use
 
-Codex Operator Kit is meant to be copied into real maintainer work. The fastest path is to install one or more skills into a Codex skills directory, then use the workflow docs and examples as prompts or checklists.
+Codex Operator Kit can be installed as one plugin or copied as individual skills.
 
-## List Skills
+## Recommended: Plugin Install
+
+Add the repository marketplace:
+
+```bash
+codex plugin marketplace add TheRobertRay/codex-operator-kit --ref main
+```
+
+Install the plugin:
+
+```bash
+codex plugin add codex-operator-kit@robert-ray-oss
+```
+
+Verify:
+
+```bash
+codex plugin list --marketplace robert-ray-oss
+```
+
+The plugin bundles every skill in the repository. Restart the Codex app if the new plugin does not appear immediately.
+
+### Update
+
+Refresh the marketplace snapshot:
+
+```bash
+codex plugin marketplace upgrade robert-ray-oss
+```
+
+Remove and add the plugin again when a local Codex version requires reinstalling to pick up a changed plugin manifest:
+
+```bash
+codex plugin remove codex-operator-kit@robert-ray-oss
+codex plugin add codex-operator-kit@robert-ray-oss
+```
+
+### Remove
+
+```bash
+codex plugin remove codex-operator-kit@robert-ray-oss
+codex plugin marketplace remove robert-ray-oss
+```
+
+## Standalone Skills
+
+List the included skills:
 
 ```bash
 bash scripts/install-skills.sh --list
@@ -10,54 +56,85 @@ bash scripts/install-skills.sh --list
 
 Current skills:
 
+- `bounded-agent-loops`
+- `command-center-routing`
 - `conversation-capture-receipts`
+- `live-surface-verification`
 - `milestone-review`
 - `oss-maintainer-triage`
+- `shared-context-briefs`
 
-## Dry Run
+### Dry Run
 
 ```bash
 bash scripts/install-skills.sh --dry-run
 ```
 
-The installer replaces same-named skill directories in the target. Use `--dry-run` first when installing into an existing Codex setup.
+The default standalone target is:
 
-## Install All Skills
+```text
+$HOME/.agents/skills
+```
+
+Set a different target:
+
+```bash
+bash scripts/install-skills.sh --target "$HOME/.agents/skills"
+```
+
+### Install One Skill
+
+```bash
+bash scripts/install-skills.sh command-center-routing
+```
+
+### Install All Skills
 
 ```bash
 bash scripts/install-skills.sh
 ```
 
-By default, the script installs to:
+The installer stops if a same-named skill already exists. Review the existing copy, then explicitly replace it when intended:
+
+```bash
+bash scripts/install-skills.sh --force command-center-routing
+```
+
+## Temporary Evaluation
+
+Install into a temporary directory without touching an existing Codex setup:
+
+```bash
+demo_target="$(mktemp -d)/skills"
+bash scripts/install-skills.sh --target "$demo_target" command-center-routing
+```
+
+Read the installed `SKILL.md` directly in a prompt or point a temporary Codex configuration at that directory.
+
+## Use Without Installing
+
+Codex can read a repository skill directly:
 
 ```text
-${CODEX_HOME:-$HOME/.codex}/skills
+Read skills/live-surface-verification/SKILL.md and
+templates/verification-contract.md. Turn this bug report into a verification
+contract, then identify the cheapest proof that exercises the failing layer.
 ```
 
-Set a target explicitly when needed:
+The templates and examples are normal Markdown and can also be copied into issue templates, review prompts, or repository instructions.
 
-```bash
-bash scripts/install-skills.sh --target "$HOME/.codex/skills"
-```
+## Validate The Package
 
-## Install One Skill
-
-```bash
-bash scripts/install-skills.sh conversation-capture-receipts
-```
-
-## Use The Kit Without Installing
-
-You can also copy individual files into a repository:
-
-- `templates/AGENTS.md` for prompt intake and completion review
-- `docs/workflows.md` for issue triage, capture receipts, PR review, release readiness, publication risk, and completion critic gates
-- `examples/` for sanitized examples
-
-## Validate Before Publishing Changes
+Run the repository checks:
 
 ```bash
 bash scripts/validate.sh
 ```
 
-Validation checks required files, skill front matter, application-field lengths, and publication-risk patterns.
+Run an isolated real plugin install when the Codex CLI is available:
+
+```bash
+bash scripts/plugin-smoke.sh
+```
+
+The smoke test creates a temporary Codex home, adds the local marketplace there, installs the plugin, verifies it, and removes the temporary state.

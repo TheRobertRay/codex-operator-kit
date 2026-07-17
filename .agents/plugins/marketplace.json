@@ -1,0 +1,20 @@
+{
+  "name": "robert-ray-oss",
+  "interface": {
+    "displayName": "Robert Ray OSS"
+  },
+  "plugins": [
+    {
+      "name": "codex-operator-kit",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

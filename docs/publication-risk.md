@@ -23,6 +23,8 @@ Remove or generalize:
 
 Keep the maintainer decision intact. A good public example should preserve the reasoning pattern while replacing private specifics with neutral names.
 
+For patterns extracted from repeated private work, record the source class privately while publishing only the generalized failure mode, decision rule, and verifier. Private use can establish workflow provenance, but it is not public adoption evidence.
+
 ## Scanner
 
 Run:
@@ -48,3 +50,4 @@ Do not tag a release until:
 1. `bash scripts/validate.sh` passes.
 2. `bash scripts/check-publication-risk.sh` passes.
 3. Any scanner exceptions have a clear maintainer note in the release packet.
+4. Public claims distinguish repeated private use, public maintainer activity, and external adoption.

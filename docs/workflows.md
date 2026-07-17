@@ -2,6 +2,28 @@
 
 These workflows are intentionally short. They are meant to be copied into issue templates, PR review prompts, release checklists, or local Codex skills.
 
+## Command Center Routing
+
+Use when one conversation owns intake and decisions while implementation may happen in bounded workers or visible owner threads.
+
+1. Keep priorities, decisions, synthesis, and receipts in the main conversation.
+2. Delegate only independent slices that repay their coordination cost.
+3. Give every worker exact scope, non-goals, proof budget, and stop conditions.
+4. Keep one authoritative write-capable turn per owner.
+5. Monitor read-only after handoff unless new facts, blockers, risk, or contradictory evidence justify intervention.
+6. Bring the user one compact receipt; never require them to relay worker state.
+
+## Bounded Agent Loop
+
+Use when work needs iteration and a verifier can reject failure.
+
+1. Define goal, inputs, non-goals, verifier, state, stop rules, approval boundary, and receipt.
+2. Make one focused change per iteration.
+3. Run the same verifier after each relevant change.
+4. Record only the state needed for the next pass.
+5. Stop on success, hard cap, two no-progress passes, changed scope, or an approval boundary.
+6. Do not schedule a loop whose only verifier is model self-grading.
+
 ## Issue Triage Gate
 
 Use when a maintainer needs to decide whether an issue is actionable.
@@ -41,6 +63,28 @@ Use before tagging a release or publishing a package.
 3. Check install, upgrade, and rollback notes.
 4. Confirm no private paths, credentials, or internal hostnames were introduced.
 5. Record known residual risks in the release notes.
+
+## Live Surface Verification
+
+Use when configuration or process health may not prove the original user-visible behavior.
+
+1. Record the exact failing surface, expected behavior, observed behavior, and reproduction path.
+2. Separate configuration, process, route, product behavior, and user acceptance.
+3. Identify the component or service that owns the failure before broad restarts.
+4. Repair the smallest durable layer.
+5. Exercise the original failing path.
+6. Run one adjacent check that would catch a near-miss.
+
+## Shared Context Brief
+
+Use when several agents need a consistent view of current work without transcript copying.
+
+1. Push meaningful lifecycle transitions only.
+2. Pull a compact ambient brief before deeper targeted context.
+3. Attach source, authority, confidence, freshness, expiry, closure, and visibility.
+4. Let current user input override background context.
+5. Exclude raw transcripts, hidden reasoning, credentials, private transport metadata, and full tool logs.
+6. Verify expired or superseded state no longer steers action.
 
 ## Publication Risk Gate
 

@@ -2,94 +2,150 @@
 
 [![validate](https://github.com/TheRobertRay/codex-operator-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/TheRobertRay/codex-operator-kit/actions/workflows/validate.yml)
 [![release](https://img.shields.io/github/v/release/TheRobertRay/codex-operator-kit?label=release)](https://github.com/TheRobertRay/codex-operator-kit/releases/latest)
+[![license](https://img.shields.io/github/license/TheRobertRay/codex-operator-kit)](LICENSE)
 
-Reusable prompt contracts, review gates, and maintenance workflows for running coding agents on real repositories without losing source-of-truth discipline.
+Small, reusable workflows for running coding agents on real repositories without losing ownership, evidence, or source-of-truth discipline.
 
-If you maintain software with coding agents in the loop, this kit gives you copyable operating patterns for the work that usually breaks trust: ambiguous task intake, issue and PR triage, delegated implementation, release readiness, and public/private context screening.
+The kit packages the operator patterns that tend to matter after the first impressive demo: turning rough input into the right task, coordinating workers without duplicate writes, bounding autonomous loops, proving the real user-facing path, and extracting public lessons without leaking private context.
 
-This repository is intentionally small. It packages worked-through operator patterns into files that other maintainers can copy into their own repos:
-
-- `AGENTS.md` prompt intake contract for ambiguous or dictated tasks
-- conversation capture receipts for rough chat, voice notes, and inbox dumps
-- maintainer triage skill for evidence-first issue and PR review
-- milestone review skill for substantial implementation work
-- application packet template for programs that evaluate OSS maintainer signal
-- validation and publication-risk scripts that check for broken placeholders, missing sections, and private-context leaks
-- public examples for issue triage, PR review, and release-readiness gates
+It is intentionally a toolkit, not an agent framework.
 
 ## What You Can Use Today
 
 | Maintainer problem | Use this | Outcome |
 | --- | --- | --- |
-| Rough user input turns into the wrong task | `templates/AGENTS.md` and `conversation-capture-receipts` | A clear receipt before writes happen |
-| Agent work passes local checks but misses the real risk | `milestone-review` and completion critic gates | A second pass against false-positive completion |
-| Private workflow knowledge needs to become public OSS material | `docs/publication-risk.md` and `scripts/check-publication-risk.sh` | Sanitized examples without private paths, hostnames, or secrets |
-| A maintainer wants to try the kit quickly | `scripts/install-skills.sh` and `docs/quick-demo.md` | A dry-run and temp install path before touching an existing setup |
+| Rough input may become the wrong task or write | `conversation-capture-receipts` | A human-readable understanding receipt before persistence |
+| One main conversation coordinates several lanes | `command-center-routing` | Clear ownership, bounded workers, and compact user decisions |
+| Autonomous work needs a real finish line | `bounded-agent-loops` | Goal, verifier, state, stop conditions, and approval boundary |
+| An issue, PR, bounty, or application claim needs evidence | `oss-maintainer-triage` | Conservative claims and the smallest grounded next action |
+| Substantial work may look complete while still failing | `milestone-review` | A review against false-pass paths and residual risk |
+| A live route or workflow is broken | `live-surface-verification` | Proof through the exact layer and user path that failed |
+| Several agents need the same current reality | `shared-context-briefs` | Provenance, freshness, expiry, and current-input priority |
+| Private workflow knowledge needs to become public | publication-risk gate | Sanitized examples without private paths, hosts, or credentials |
 
-## Current Status
+The [Operator Field Guide](docs/operator-field-guide.md) helps choose the smallest workflow. The [shared-context pattern](docs/shared-context-pattern.md) covers safe context exchange between several agents without copying raw transcripts.
 
-Codex Operator Kit was published on 2026-06-01 as a public OSS workspace for Codex operator workflows. It is intentionally compact: copyable contracts, skills, examples, and validation checks that can be reused by maintainers.
+## Install As A Codex Plugin
 
-## Who This Is For
-
-This kit is for maintainers who use coding agents to:
-
-- triage issues and pull requests without skipping evidence
-- delegate bounded subtasks to subagents
-- run adversarial completion checks before claiming work is done
-- keep user-facing summaries separate from machine artifacts
-- avoid false-pass paths during deployment, cleanup, and trust-sensitive changes
-
-## Quick Start
-
-Copy the contract into a repository:
+The plugin bundles all skills and is the recommended install path for current Codex versions.
 
 ```bash
-cp templates/AGENTS.md AGENTS.md
+codex plugin marketplace add TheRobertRay/codex-operator-kit --ref main
+codex plugin add codex-operator-kit@robert-ray-oss
 ```
 
-Try the maintainer demo in `docs/quick-demo.md` first if you want a temporary install path.
-
-Copy one or more skills into your local Codex skills directory when you are ready to use them in your setup:
+Verify the install:
 
 ```bash
-bash scripts/install-skills.sh --dry-run
-bash scripts/install-skills.sh
+codex plugin list --marketplace robert-ray-oss
 ```
 
-Validate this repository:
+See [Install And Use](docs/install-and-use.md) for the standalone-skill path, safe temporary installs, updates, and removal.
+
+## Try It Without Changing Your Setup
+
+Clone the repo and run:
+
+```bash
+bash scripts/validate.sh
+demo_target="$(mktemp -d)/skills"
+bash scripts/install-skills.sh --target "$demo_target" command-center-routing
+```
+
+Then ask Codex:
+
+```text
+Read skills/command-center-routing/SKILL.md and examples/command-center-routing.md.
+Turn this mixed maintainer request into the lightest safe execution shape, one
+bounded worker packet if useful, and a compact final receipt:
+
+"The release job is failing, onboarding copy still feels wrong, and I need a
+summary for tomorrow. Handle what you can and only bring me real decisions."
+```
+
+The full [Quick Demo](docs/quick-demo.md) stays inside a temporary target.
+
+## Copyable Assets
+
+### Skills
+
+- `conversation-capture-receipts`
+- `command-center-routing`
+- `bounded-agent-loops`
+- `oss-maintainer-triage`
+- `milestone-review`
+- `live-surface-verification`
+- `shared-context-briefs`
+
+### Templates
+
+- [Bounded Worker Packet](templates/worker-packet.md)
+- [Verification Contract](templates/verification-contract.md)
+- [Repository Agent Contract](templates/AGENTS.md)
+
+### Worked Examples
+
+- [Conversation capture receipt](examples/conversation-capture-receipt.md)
+- [Command Center routing](examples/command-center-routing.md)
+- [Bounded documentation loop](examples/bounded-loop.md)
+- [Issue triage](examples/issue-triage.md)
+- [PR review gate](examples/pr-review-gate.md)
+- [Live-surface verification](examples/live-surface-verification.md)
+- [Release readiness](examples/release-readiness.md)
+
+## Maintenance Model
+
+The core loop is simple:
+
+1. Convert rough input into a concrete outcome.
+2. Select the lightest execution shape.
+3. Give delegated work exact scope and stop rules.
+4. Make the smallest change that can satisfy the outcome.
+5. Verify the layer that actually failed.
+6. Challenge completion when the risk justifies it.
+7. Return a compact receipt.
+8. Promote repeated, public-safe patterns into skills.
+
+Read [Maintenance Model](docs/maintenance-model.md) for the full rationale.
+
+## Validation
+
+Repository validation checks required assets, skill metadata, documentation coverage, standalone installation, plugin and marketplace structure, application field limits, and common publication risks:
 
 ```bash
 bash scripts/validate.sh
 ```
 
-Run the publication-risk scanner directly:
+When the Codex CLI is installed, exercise an isolated marketplace and plugin install:
 
 ```bash
-bash scripts/check-publication-risk.sh
+bash scripts/plugin-smoke.sh
 ```
+
+The smoke test uses a temporary Codex home and does not alter the user's configured marketplaces or installed plugins.
 
 ## Repository Map
 
-- `templates/AGENTS.md` - compact global intake and completion-review contract
-- `skills/conversation-capture-receipts/SKILL.md` - no-write receipt workflow for messy human input
-- `skills/oss-maintainer-triage/SKILL.md` - issue, PR, and bounty-style evidence triage
-- `skills/milestone-review/SKILL.md` - milestone and adversarial completion review workflow
-- `docs/maintenance-model.md` - the operating model behind the kit
-- `docs/install-and-use.md` - installer and adoption guide
-- `docs/quick-demo.md` - short maintainer demo path
-- `docs/workflows.md` - copyable maintainer workflows
-- `docs/publication-risk.md` - how to screen workflow packs before publishing
-- `examples/` - sanitized example packets and receipts
-- `docs/codex-for-oss-application.md` - application packet and field-ready answers
-- `scripts/validate.sh` - local validation checks
-- `scripts/install-skills.sh` - install all or selected skills into a Codex skills directory
-- `scripts/check-publication-risk.sh` - conservative private-context leak scanner
+- `.codex-plugin/plugin.json` - plugin manifest
+- `.agents/plugins/marketplace.json` - repo marketplace
+- `skills/` - reusable Codex workflows
+- `templates/` - copyable contracts
+- `examples/` - sanitized worked examples
+- `docs/operator-field-guide.md` - workflow selector
+- `docs/shared-context-pattern.md` - provenance, freshness, and expiry architecture
+- `docs/publication-risk.md` - public/private extraction gate
+- `docs/codex-for-oss-application.md` - conservative application packet
+- `scripts/validate.sh` - repository checks
+- `scripts/plugin-smoke.sh` - isolated plugin installation check
+- `scripts/install-skills.sh` - standalone skill installer
+- `scripts/check-publication-risk.sh` - private-context scanner
 
-## Maintenance Posture
+## Project Status
 
-The project is maintained as a practical operator kit rather than a framework. New additions should be small, copyable, and tied to a maintenance workflow that has been used in real work.
+Codex Operator Kit is an early public OSS project maintained through visible issues, pull requests, releases, CI, and public validation. Public adoption is still early, so the project makes no claim of broad usage.
+
+New contributions should stay small, copyable, grounded in a repeated maintenance failure, and accompanied by a way to validate the improvement.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

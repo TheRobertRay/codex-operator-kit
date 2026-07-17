@@ -7,7 +7,9 @@
 ## Checks
 
 - [ ] `bash scripts/validate.sh`
+- [ ] `bash scripts/plugin-smoke.sh` when plugin packaging changed
 - [ ] `bash scripts/check-publication-risk.sh`
+- [ ] plugin manifest version matches the changelog and intended release tag
 - [ ] README quick start still matches the file layout
 - [ ] changelog includes the user-facing changes
 - [ ] release notes describe user-facing changes, not internal work logs
