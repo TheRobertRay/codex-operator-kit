@@ -22,7 +22,6 @@ required=(
   "docs/publication-risk.md"
   "docs/shared-context-pattern.md"
   "docs/workflows.md"
-  "docs/codex-for-oss-application.md"
   "examples/bounded-loop.md"
   "examples/command-center-routing.md"
   "examples/conversation-capture-receipt.md"
@@ -154,21 +153,6 @@ if entry.get("policy", {}).get("authentication") != "ON_INSTALL":
 if not entry.get("category"):
     raise SystemExit("marketplace category is required")
 
-application = (root / "docs/codex-for-oss-application.md").read_text()
-headings = [
-    "Why this repository qualifies, 500 characters max:",
-    "How API credits would be used, 500 characters max:",
-    "Anything else, 500 characters max:",
-]
-for heading in headings:
-    pattern = re.escape(heading) + r"\n\n```text\n(.*?)\n```"
-    match = re.search(pattern, application, flags=re.S)
-    if not match:
-        raise SystemExit(f"application field missing: {heading}")
-    answer = match.group(1)
-    if len(answer) > 500:
-        raise SystemExit(f"application field exceeds 500 chars ({len(answer)}): {heading}")
-print("application field lengths ok")
 PY
 
 echo "validation ok"

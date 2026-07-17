@@ -4,13 +4,55 @@
 [![release](https://img.shields.io/github/v/release/TheRobertRay/codex-operator-kit?label=release)](https://github.com/TheRobertRay/codex-operator-kit/releases/latest)
 [![license](https://img.shields.io/github/license/TheRobertRay/codex-operator-kit)](LICENSE)
 
-Small, reusable workflows for running coding agents on real repositories without losing ownership, evidence, or source-of-truth discipline.
+## Make Codex reliable after the demo
 
-The kit packages the operator patterns that tend to matter after the first impressive demo: turning rough input into the right task, coordinating workers without duplicate writes, bounding autonomous loops, proving the real user-facing path, and extracting public lessons without leaking private context.
+Codex Operator Kit is an installable plugin for maintainers who want coding
+agents to move quickly without losing the task, colliding on writes, or calling
+work complete before the real user path passes.
 
-It is intentionally a toolkit, not an agent framework.
+It turns hard-won operator patterns into small workflows you can use today:
+understand the request, route the work, bound autonomy, verify the result, and
+return a receipt a human can trust.
 
-## What You Can Use Today
+## What changes for you
+
+| Without the kit | With the kit |
+| --- | --- |
+| A rough request quietly becomes the wrong task | Intent is reflected back before consequential work begins |
+| Several agents edit the same surface or wait on the user to relay context | Every write lane has one owner, explicit non-goals, and a clean handoff |
+| A command passes, so the work is declared finished | The check exercises the layer and user path that actually failed |
+| Autonomous work keeps expanding | Every loop has a verifier, stop rule, and approval boundary |
+| Private operating context leaks into public examples | Reusable lessons are sanitized before publication |
+
+The result is not more agent ceremony. It is less babysitting, fewer false
+finishes, and a clearer next honest action.
+
+## Start in 60 seconds
+
+Install the complete plugin:
+
+```bash
+codex plugin marketplace add TheRobertRay/codex-operator-kit --ref main
+codex plugin add codex-operator-kit@robert-ray-oss
+```
+
+Then give Codex a mixed maintainer request:
+
+```text
+Use Codex Operator Kit to turn this into the lightest safe execution shape.
+Delegate only independent work, name the real verifier, and bring me back one
+compact receipt:
+
+"The release job is failing, onboarding copy still feels wrong, and I need a
+summary for tomorrow. Handle what you can and only bring me real decisions."
+```
+
+A good result separates the work, assigns one owner per write lane, avoids
+inventing authority, and identifies the proof needed before anything is called
+done. The [Quick Demo](docs/quick-demo.md) runs the same idea without changing
+your existing Codex setup.
+
+## Choose the failure you are seeing
 
 | Maintainer problem | Use this | Outcome |
 | --- | --- | --- |
@@ -25,16 +67,21 @@ It is intentionally a toolkit, not an agent framework.
 
 The [Operator Field Guide](docs/operator-field-guide.md) helps choose the smallest workflow. The [shared-context pattern](docs/shared-context-pattern.md) covers safe context exchange between several agents without copying raw transcripts.
 
-## Install As A Codex Plugin
+## One kit, one maintenance loop
 
-The plugin bundles all skills and is the recommended install path for current Codex versions.
+The seven workflows belong together because they cover one continuous job:
 
-```bash
-codex plugin marketplace add TheRobertRay/codex-operator-kit --ref main
-codex plugin add codex-operator-kit@robert-ray-oss
+```text
+understand → route → bound → verify → review → share
 ```
 
-Verify the install:
+Install the whole plugin for the complete loop, or copy one skill when a
+repository only needs a single guardrail. This is intentionally a toolkit—not a
+new agent framework, background service, or replacement for maintainer judgment.
+
+## Install and verify
+
+Verify the plugin installation:
 
 ```bash
 codex plugin list --marketplace robert-ray-oss
@@ -42,7 +89,7 @@ codex plugin list --marketplace robert-ray-oss
 
 See [Install And Use](docs/install-and-use.md) for the standalone-skill path, safe temporary installs, updates, and removal.
 
-## Try It Without Changing Your Setup
+## Try one skill without changing your setup
 
 Clone the repo and run:
 
@@ -52,18 +99,8 @@ demo_target="$(mktemp -d)/skills"
 bash scripts/install-skills.sh --target "$demo_target" command-center-routing
 ```
 
-Then ask Codex:
-
-```text
-Read skills/command-center-routing/SKILL.md and examples/command-center-routing.md.
-Turn this mixed maintainer request into the lightest safe execution shape, one
-bounded worker packet if useful, and a compact final receipt:
-
-"The release job is failing, onboarding copy still feels wrong, and I need a
-summary for tomorrow. Handle what you can and only bring me real decisions."
-```
-
-The full [Quick Demo](docs/quick-demo.md) stays inside a temporary target.
+The installer writes only to the temporary target. The full
+[Quick Demo](docs/quick-demo.md) includes routing and live-verification prompts.
 
 ## Copyable Assets
 
@@ -93,7 +130,7 @@ The full [Quick Demo](docs/quick-demo.md) stays inside a temporary target.
 - [Live-surface verification](examples/live-surface-verification.md)
 - [Release readiness](examples/release-readiness.md)
 
-## Maintenance Model
+## How it works
 
 The core loop is simple:
 
@@ -110,7 +147,9 @@ Read [Maintenance Model](docs/maintenance-model.md) for the full rationale.
 
 ## Validation
 
-Repository validation checks required assets, skill metadata, documentation coverage, standalone installation, plugin and marketplace structure, application field limits, and common publication risks:
+Repository validation checks required assets, skill metadata, documentation
+coverage, standalone installation, plugin and marketplace structure, and common
+publication risks:
 
 ```bash
 bash scripts/validate.sh
@@ -134,7 +173,6 @@ The smoke test uses a temporary Codex home and does not alter the user's configu
 - `docs/operator-field-guide.md` - workflow selector
 - `docs/shared-context-pattern.md` - provenance, freshness, and expiry architecture
 - `docs/publication-risk.md` - public/private extraction gate
-- `docs/codex-for-oss-application.md` - conservative application packet
 - `scripts/validate.sh` - repository checks
 - `scripts/plugin-smoke.sh` - isolated plugin installation check
 - `scripts/install-skills.sh` - standalone skill installer

@@ -12,7 +12,6 @@ Expected final lines:
 
 ```text
 publication risk check passed
-application field lengths ok
 validation ok
 ```
 
