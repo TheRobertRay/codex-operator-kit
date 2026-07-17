@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 - 2026-07-17
+
+- Reframed the README around the concrete maintainer gains: clear intent, conflict-free ownership, bounded autonomy, and real user-path proof.
+- Added a 60-second start path, before/after outcomes, and a clearer explanation of why the seven workflows belong in one kit.
+- Aligned the plugin and repository positioning around reliable post-demo Codex operation.
+- Removed application-only material and validation from the public product tree.
+
 ## 0.5.0 - 2026-07-17
 
 - Packaged the collection as an installable Codex plugin with a repository marketplace.
@@ -7,7 +14,6 @@
 - Added an operator field guide, shared-context architecture note, worker and verification templates, and three worked examples.
 - Updated standalone skill installation to the current user skill location and made replacement require explicit `--force`.
 - Added an isolated plugin marketplace/install smoke test and expanded structural validation.
-- Refreshed the Codex for Open Source application packet as a conservative update to the June submission.
 
 ## 0.4.0 - 2026-06-02
 
@@ -33,4 +39,4 @@
 ## 0.1.0 - 2026-06-01
 
 - Published the initial public Codex operator workflow kit.
-- Added maintainer prompt contract, milestone review workflow, OSS triage skill, application packet, and validation script.
+- Added maintainer prompt contract, milestone review workflow, OSS triage skill, and validation script.
