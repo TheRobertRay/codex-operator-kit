@@ -1,0 +1,19 @@
+{
+  "name": "codex-operator-kit",
+  "version": "0.5.0",
+  "description": "Reusable workflows for reliable agent-assisted software maintenance.",
+  "author": {
+    "name": "Robert Ray",
+    "url": "https://github.com/TheRobertRay"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Operator Kit",
+    "shortDescription": "Reliable routing, review, loops, and verification.",
+    "longDescription": "A focused collection of maintainer workflows for turning rough requests into bounded work, coordinating agents without write conflicts, verifying live behavior, and publishing reusable operator material safely.",
+    "developerName": "Robert Ray",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Help me choose and apply the smallest Codex Operator Kit workflow that fits this maintenance task."
+  }
+}

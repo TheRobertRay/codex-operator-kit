@@ -3,11 +3,13 @@
 Codex Operator Kit is built around a simple maintainer loop:
 
 1. Convert rough input into a concrete task contract.
-2. Gather live evidence before changing behavior.
-3. Make the smallest scoped change that can satisfy the contract.
-4. Validate the real user-facing or maintainer-facing surface.
-5. Run a review that tries to disprove the completion claim.
-6. Record what changed and what remains risky.
+2. Select the lightest execution shape and assign one owner per write lane.
+3. Gather live evidence before changing behavior.
+4. Make the smallest scoped change that can satisfy the contract.
+5. Validate the real user-facing or maintainer-facing surface.
+6. Run a review that tries to disprove the completion claim when the risk earns it.
+7. Record what changed and what remains risky.
+8. Promote a repeated public-safe pattern into a skill only after it proves useful.
 
 ## Why This Exists
 
@@ -17,6 +19,9 @@ This kit packages the rules that prevent those failures:
 
 - source-trace before implementation
 - bounded write scope
+- disjoint worker ownership
+- verifier-driven loops with stop conditions
+- provenance, freshness, and expiry for shared context
 - milestone reviews for larger changes
 - adversarial completion review for long-running work
 - honest residual-risk reporting

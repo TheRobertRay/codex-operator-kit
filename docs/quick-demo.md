@@ -1,6 +1,6 @@
 # Quick Demo
 
-This demo shows the smallest useful path through Codex Operator Kit from a repo checkout: validate the public package, install one skill into a temporary target, then use a maintainer workflow prompt on a sanitized example.
+This demo validates the package, installs one skill into a temporary target, and applies it to a mixed maintainer request. It does not change an existing Codex setup.
 
 ## 1. Validate The Kit
 
@@ -8,7 +8,7 @@ This demo shows the smallest useful path through Codex Operator Kit from a repo 
 bash scripts/validate.sh
 ```
 
-Expected result:
+Expected final lines:
 
 ```text
 publication risk check passed
@@ -16,44 +16,64 @@ application field lengths ok
 validation ok
 ```
 
-## 2. Install One Skill Into A Temporary Target
+## 2. Install One Skill Temporarily
 
 ```bash
 demo_target="$(mktemp -d)/skills"
-bash scripts/install-skills.sh --target "$demo_target" conversation-capture-receipts
+bash scripts/install-skills.sh --target "$demo_target" command-center-routing
 ```
 
 Expected result:
 
 ```text
-installed conversation-capture-receipts -> ...
+installed command-center-routing -> ...
 ```
 
-The installer replaces same-named skill directories in the target. Using a temporary target keeps the demo separate from an existing Codex setup.
+## 3. Run A Routing Prompt
 
-## 3. Run A Maintainer Prompt
-
-From the repo checkout in Codex, use this prompt. It asks Codex to read the skill file directly, so the temp install above can stay isolated from your real setup.
+From the repo checkout, ask Codex:
 
 ```text
-Read skills/conversation-capture-receipts/SKILL.md and examples/conversation-capture-receipt.md. Explain the reusable receipt pattern in plain language. Then draft a fresh no-write receipt for this rough input:
+Read skills/command-center-routing/SKILL.md,
+templates/worker-packet.md, and examples/command-center-routing.md.
 
-"I think the agent fixed the bug, but I do not know what changed, what was verified, or whether it touched anything private. I need a clear receipt before I merge."
+Turn this mixed maintainer request into:
+1. the lightest safe execution shape,
+2. one bounded worker packet only if it materially helps,
+3. a compact final receipt.
+
+"The release job is failing, onboarding copy still feels wrong, and I need a
+summary for tomorrow. Handle what you can and only bring me real decisions."
 ```
 
-A good answer should produce a no-write receipt that separates:
+A good result should:
 
-- what was caught
-- what is still uncertain
-- what would need verification before a merge
-- what should stay private or out of public release notes
+- keep decisions and synthesis in the main conversation;
+- delegate only an independent, bounded slice;
+- make write ownership and non-goals explicit;
+- avoid deploys, merges, or external sends without authority;
+- return one compact receipt.
 
-## 4. Try The Other Maintainer Workflows
+## 4. Try A Verification Prompt
 
-Use the same pattern with:
+```text
+Read skills/live-surface-verification/SKILL.md,
+templates/verification-contract.md, and
+examples/live-surface-verification.md.
 
-- `skills/oss-maintainer-triage/SKILL.md` and `examples/issue-triage.md`
-- `skills/milestone-review/SKILL.md` and `examples/pr-review-gate.md`
-- `docs/workflows.md` for release readiness and publication-risk gates
+A web service is running and its HTML route returns 200, but the deployed screen
+is blank. Draft the verification contract and name what evidence would be too
+weak to call the issue fixed.
+```
 
-The point is not to adopt a framework. The point is to make agent-assisted maintenance more reviewable, more honest about uncertainty, and safer to publish.
+The answer should distinguish process, route, product behavior, and user acceptance.
+
+## Optional: Test The Plugin Package
+
+If the Codex CLI is installed:
+
+```bash
+bash scripts/plugin-smoke.sh
+```
+
+This test uses an isolated temporary Codex home.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 - 2026-07-17
+
+- Packaged the collection as an installable Codex plugin with a repository marketplace.
+- Added Command Center routing, bounded agent loop, live-surface verification, and shared-context skills.
+- Added an operator field guide, shared-context architecture note, worker and verification templates, and three worked examples.
+- Updated standalone skill installation to the current user skill location and made replacement require explicit `--force`.
+- Added an isolated plugin marketplace/install smoke test and expanded structural validation.
+- Refreshed the Codex for Open Source application packet as a conservative update to the June submission.
+
 ## 0.4.0 - 2026-06-02
 
 - Added a first-impression README pass with clearer maintainer use cases and public validation/release badges.

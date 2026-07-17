@@ -27,3 +27,11 @@
 - For long-running, trust-sensitive, or multi-step work, run an adversarial completion review before calling the task done.
 - Challenge the completion claim against success criteria, constraints, evidence, likely regressions, and hidden assumptions.
 - A task is done only when critic findings are fixed, accepted as residual risk, or escalated.
+
+## Public Workflow Extraction
+
+- Preserve the reusable decision rule, not private project detail.
+- Remove local paths, hostnames, credentials, account identifiers, private product names, and transport metadata.
+- Label inference as inference and do not turn private usage into a public adoption claim.
+- Keep plugin metadata, install docs, skill inventory, and changelog version aligned.
+- Run `bash scripts/validate.sh` after material changes and `bash scripts/plugin-smoke.sh` when plugin packaging changes.

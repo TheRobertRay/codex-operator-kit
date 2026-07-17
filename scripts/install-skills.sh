@@ -2,14 +2,15 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-target="${CODEX_SKILLS_DIR:-${CODEX_HOME:-$HOME/.codex}/skills}"
+target="${CODEX_SKILLS_DIR:-$HOME/.agents/skills}"
 dry_run=0
 list_only=0
+force=0
 skills=()
 
 usage() {
   cat <<'USAGE'
-Usage: bash scripts/install-skills.sh [--target DIR] [--dry-run] [--list] [skill...]
+Usage: bash scripts/install-skills.sh [--target DIR] [--dry-run] [--force] [--list] [skill...]
 
 Installs Codex Operator Kit skills into a Codex skills directory.
 
@@ -17,7 +18,8 @@ Examples:
   bash scripts/install-skills.sh --list
   bash scripts/install-skills.sh --dry-run
   bash scripts/install-skills.sh conversation-capture-receipts
-  bash scripts/install-skills.sh --target "$HOME/.codex/skills"
+  bash scripts/install-skills.sh --target "$HOME/.agents/skills"
+  bash scripts/install-skills.sh --force command-center-routing
 USAGE
 }
 
@@ -30,6 +32,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --dry-run)
       dry_run=1
+      shift
+      ;;
+    --force)
+      force=1
       shift
       ;;
     --list)
@@ -81,6 +87,19 @@ for skill in "${skills[@]}"; do
 done
 
 if [[ "$dry_run" -eq 0 ]]; then
+  collisions=()
+  for skill in "${skills[@]}"; do
+    if [[ -e "$target/$skill" ]]; then
+      collisions+=("$target/$skill")
+    fi
+  done
+
+  if [[ "${#collisions[@]}" -gt 0 && "$force" -eq 0 ]]; then
+    echo "existing skill directories found; rerun with --force to replace them:" >&2
+    printf '  %s\n' "${collisions[@]}" >&2
+    exit 1
+  fi
+
   mkdir -p "$target"
 fi
 
@@ -88,7 +107,13 @@ for skill in "${skills[@]}"; do
   src="$root/skills/$skill"
   dst="$target/$skill"
   if [[ "$dry_run" -eq 1 ]]; then
-    echo "would install $skill -> $dst"
+    if [[ -e "$dst" && "$force" -eq 0 ]]; then
+      echo "would stop: existing $dst (use --force to replace)"
+    elif [[ -e "$dst" ]]; then
+      echo "would replace $skill -> $dst"
+    else
+      echo "would install $skill -> $dst"
+    fi
   else
     if [[ -e "$dst" ]]; then
       echo "replacing existing $dst"
